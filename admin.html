@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administração — CarLogs</title>
+<style>*{box-sizing:border-box;margin:0}body{font-family:system-ui,sans-serif;background:#f1f5f9;color:#0f172a;padding:20px}
+.wrap{max-width:860px;margin:0 auto}h1{font-size:26px;margin-bottom:6px}.sub{color:#64748b;margin-bottom:22px}
+section{background:#fff;border-radius:16px;padding:22px;margin-bottom:18px}h2{font-size:18px;margin-bottom:14px}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+.btn{background:#0f172a;color:#fff;border:0;padding:12px 24px;border-radius:999px;font-weight:600;cursor:pointer;margin-top:16px}
+.btn.small{padding:8px 16px;margin-top:8px}.row{border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:12px}
+.msg{color:#166534;margin-top:12px;font-weight:600}img.prev{max-width:220px;border-radius:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+</style></head><body><div class="wrap">
+<h1>Administração CarLogs</h1><p class="sub">Edite tudo o que aparece no site. As imagens são sempre por ficheiro. Guarde no fim de cada secção. <a href="index.html">Ver o site</a></p>
+
+<section><h2>Marca e contactos</h2>
+<label>Nome / logo</label><input id="logo">
+<label>WhatsApp (com indicativo, ex.: 25884…)</label><input id="whatsapp">
+<label>Texto do rodapé</label><textarea id="footText" rows="2"></textarea>
+<button class="btn" onclick="save()">Guardar</button><div class="msg" id="m1"></div></section>
+
+<section><h2>Hero</h2>
+<label>Título</label><input id="heroTitle">
+<label>Texto</label><textarea id="heroText" rows="3"></textarea>
+<label>Imagem do painel (ficheiro)</label><input type="file" accept="image/*" id="heroFile">
+<img class="prev" id="heroPrev">
+<button class="btn" onclick="save()">Guardar</button></section>
+
+<section><h2>Como funciona</h2>
+<label>Título</label><input id="howTitle">
+<label>Texto</label><textarea id="howText" rows="3"></textarea>
+<div id="features"></div>
+<button class="btn" onclick="save()">Guardar</button></section>
+
+<section><h2>Planos e preços (MT/mês)</h2><div id="plans"></div>
+<button class="btn" onclick="save()">Guardar</button></section>
+
+<section><h2>Benefícios</h2><div id="benefits"></div>
+<button class="btn" onclick="save()">Guardar</button></section>
+
+<section><h2>Pedidos</h2><div id="pedidos"></div></section>
+<section><h2>Clientes</h2><div id="clientes"></div></section>
+<section><h2>Chat</h2><div id="chat"></div>
+<label>Responder como CarLogs</label><textarea id="reply" rows="2"></textarea>
+<button class="btn" onclick="sendReply()">Enviar resposta</button></section>
+</div>
+<script>
+let C=JSON.parse(localStorage.getItem("carlogs_content")||"null");
+if(!C){document.body.insertAdjacentHTML("afterbegin","<p style='background:#fef9c3;padding:14px;border-radius:12px;margin-bottom:16px'>Abra primeiro o site uma vez para carregar o conteúdo inicial, depois volte aqui.</p>");C={features:[],plans:[],benefits:[]};}
+const $=s=>document.querySelector(s);
+for(const k of ["logo","whatsapp","footText","heroTitle","heroText","howTitle","howText"])if($("#"+k))$("#"+k).value=C[k]||"";
+if(C.heroImg)$("#heroPrev").src=C.heroImg;
+$("#heroFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{C.heroImg=r.result;$("#heroPrev").src=r.result;};r.readAsDataURL(f);};
+$("#features").innerHTML=C.features.map((f,i)=>`<div class="row"><label>Função ${i+1} — título</label><input data-f="${i}" data-k="0" value="${f[0].replace(/"/g,"&quot;")}"><label>Texto</label><textarea data-f="${i}" data-k="1" rows="2">${f[1]}</textarea></div>`).join("");
+$("#plans").innerHTML=C.plans.map((p,i)=>`<div class="row"><label>Nome</label><input data-p="${i}" data-k="name" value="${p.name}">
+<label>Descrição</label><input data-p="${i}" data-k="desc" value="${p.desc.replace(/"/g,"&quot;")}">
+<label>Preço MT/mês (vazio = fale connosco)</label><input data-p="${i}" data-k="price" type="number" value="${p.price===null?"":p.price}">
+<label>Funções (uma por linha)</label><textarea data-p="${i}" data-k="items" rows="3">${p.items.join("\n")}</textarea></div>`).join("");
+$("#benefits").innerHTML=C.benefits.map((b,i)=>`<div class="row"><label>Benefício ${i+1} — título</label><input data-b="${i}" data-k="0" value="${b[0].replace(/"/g,"&quot;")}"><label>Texto</label><textarea data-b="${i}" data-k="1" rows="2">${b[1]}</textarea></div>`).join("");
+function save(){
+ for(const k of ["logo","whatsapp","footText","heroTitle","heroText","howTitle","howText"])C[k]=$("#"+k).value;
+ document.querySelectorAll("[data-f]").forEach(el=>C.features[el.dataset.f][el.dataset.k]=el.value);
+ document.querySelectorAll("[data-b]").forEach(el=>C.benefits[el.dataset.b][el.dataset.k]=el.value);
+ document.querySelectorAll("[data-p]").forEach(el=>{const p=C.plans[el.dataset.p];
+  if(el.dataset.k==="price")p.price=el.value===""?null:Number(el.value);
+  else if(el.dataset.k==="items")p.items=el.value.split("\n").map(s=>s.trim()).filter(Boolean);
+  else p[el.dataset.k]=el.value;});
+ localStorage.setItem("carlogs_content",JSON.stringify(C));
+ $("#m1").textContent="Guardado. Atualize o site para ver.";
+}
+function table(key,cols){const a=JSON.parse(localStorage.getItem(key)||"[]");
+ if(!a.length)return "<p>Sem registos ainda.</p>";
+ return "<table><tr>"+cols.map(c=>"<th>"+c+"</th>").join("")+"</tr>"+a.map(r=>"<tr>"+cols.map(c=>"<td>"+(r[c.toLowerCase()]||"")+"</td>").join("")+"</tr>").join("")+"</table>";}
+function renderLists(){
+ $("#pedidos").innerHTML=table("carlogs_pedidos",["Tipo","Nome","Telefone","Mensagem","Estado","Quando"]);
+ $("#clientes").innerHTML=table("carlogs_clientes",["Nome","Telefone","Quando"]);
+ const a=JSON.parse(localStorage.getItem("carlogs_chat")||"[]");
+ $("#chat").innerHTML=a.length?a.map(m=>`<div class="row"><b>${m.de==="loja"?"CarLogs":(m.nome||"Cliente")}:</b> ${m.texto}<br><small>${m.quando||""}</small></div>`).join(""):"<p>Sem mensagens ainda.</p>";
+}
+renderLists();
+function sendReply(){const t=$("#reply").value.trim();if(!t)return;
+ const a=JSON.parse(localStorage.getItem("carlogs_chat")||"[]");
+ a.push({de:"loja",texto:t,quando:new Date().toISOString()});
+ localStorage.setItem("carlogs_chat",JSON.stringify(a));$("#reply").value="";renderLists();}
+</script></body></html>

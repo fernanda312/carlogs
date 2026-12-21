@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarLogs — Sem livros de registo</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#fff;line-height:1.55}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid #e2e8f0;z-index:20}
+.nav{display:flex;align-items:center;gap:28px;height:64px}.logo{font-weight:800;font-size:22px}
+.nav nav{display:flex;gap:24px;color:#334155;font-size:15px}.sp{flex:1}
+.btn{display:inline-block;background:#0f172a;color:#fff;padding:12px 26px;border-radius:999px;font-weight:600;border:1px solid #0f172a;cursor:pointer;font-size:15px}
+.btn.ghost{background:#fff;color:#0f172a;border-color:#cbd5e1}
+.burger{display:none;background:none;border:0;font-size:24px;cursor:pointer}
+.hero{padding:72px 0 56px}.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.02em;max-width:640px}
+.hero p{color:#64748b;font-size:19px;max-width:560px;margin:22px 0 30px}
+.avatars{display:flex;margin:34px 0 8px}.avatars img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-right:-12px}
+.heroimg{margin-top:26px;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.10)}
+.sec{padding:76px 0}.grey{background:#f1f5f9}
+.sec h2{font-size:clamp(30px,4.5vw,44px);text-align:center;letter-spacing:-.02em}
+.sub{text-align:center;color:#64748b;font-size:18px;max-width:640px;margin:16px auto 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{background:#fff;border-radius:20px;padding:30px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.num{width:44px;height:44px;border-radius:50%;background:#f1f5f9;display:grid;place-items:center;font-weight:700;margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:10px}.card p{color:#64748b}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;align-items:stretch}
+.plan{border:1px solid #e2e8f0;border-radius:20px;padding:30px;display:flex;flex-direction:column;background:#fff}
+.plan.dark{background:#0f172a;color:#fff}.plan .tag{align-self:flex-start;background:#fff;color:#0f172a;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.plan h3{font-size:22px}.plan .desc{color:#64748b;margin:8px 0 20px}.plan.dark .desc{color:#cbd5e1}
+.price{font-size:36px;font-weight:800}.price small{font-size:15px;font-weight:500;color:#64748b}.plan.dark .price small{color:#cbd5e1}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px}.plan li:before{content:"✓ ";font-weight:700}
+.plan .btn{margin-top:auto;text-align:center}.plan.dark .btn{background:#fff;color:#0f172a;border-color:#fff}
+.quote{font-size:17px;color:#334155}.who{margin-top:20px;font-weight:700}.role{color:#64748b;font-size:14px}
+footer{border-top:1px solid #e2e8f0;padding:56px 0 32px;color:#475569}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+footer h4{color:#0f172a;margin-bottom:14px}footer a{display:block;margin:8px 0}
+.news{display:flex;gap:10px}.news input{flex:1;padding:12px 16px;border:1px solid #cbd5e1;border-radius:999px;font-size:15px;min-width:0}
+.legal{display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid #e2e8f0;margin-top:40px;padding-top:22px;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;place-items:center;z-index:50;padding:18px}
+.modal.open{display:grid}.box{background:#fff;border-radius:20px;padding:32px;max-width:440px;width:100%}
+.box h3{font-size:24px;margin-bottom:8px}.box p{color:#64748b;margin-bottom:18px}
+.box label{display:block;font-weight:600;margin:14px 0 6px}.box input,.box textarea,.box select{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:15px}
+.box .btn{width:100%;margin-top:22px}.close{float:right;background:none;border:0;font-size:22px;cursor:pointer}
+.msg{margin-top:14px;font-size:14px;color:#166534}
+.chatbtn{position:fixed;right:18px;bottom:18px;z-index:40}
+@media(max-width:760px){.nav nav,.nav .login,.nav .btn{display:none}.burger{display:block}
+.nav nav.open{display:flex;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 20px;border-bottom:1px solid #e2e8f0}}
+</style></head><body>
+<header><div class="wrap nav"><a class="logo" href="#inicio" id="logo">CarLogs</a>
+<nav id="menu"><a href="#inicio">Início</a><a href="#como">Como funciona</a><a href="#precos">Preços</a><a href="#opinioes">Opiniões</a></nav>
+<div class="sp"></div><a class="login" href="#" data-open="login">Entrar</a>
+<button class="btn" data-open="comecar">Começar</button><button class="burger" id="burger" aria-label="Menu">☰</button></div></header>
+
+<section class="hero" id="inicio"><div class="wrap">
+<h1 id="heroTitle">Digitalizado. Automatizado. Revolucionado.</h1>
+<p id="heroText">Deixámos os livros de registo para trás, e você também pode. O nosso registo inteligente acompanha as suas viagens automaticamente, para se concentrar no que importa.</p>
+<button class="btn" data-open="comecar">Começar</button> <a class="btn ghost" href="#como">Saber mais</a>
+<div class="avatars"><img src="assets/people-1.webp" alt=""><img src="assets/people-2.webp" alt=""><img src="assets/people-3.webp" alt=""></div>
+<img class="heroimg" id="heroImg" src="assets/main-img.avif" alt="Painel de viagens CarLogs">
+</div></section>
+
+<section class="sec grey" id="como"><div class="wrap">
+<h2 id="howTitle">Porque estamos quilómetros à frente.</h2>
+<p class="sub" id="howText">O nosso contador de quilómetros inteligente regista as suas viagens automaticamente, para se concentrar no que importa — e nunca mais perder um quilómetro dedutível.</p>
+<div class="grid" id="features"></div></div></section>
+
+<section class="sec" id="precos"><div class="wrap">
+<h2>Preços simples e transparentes</h2><p class="sub">Escolha o plano que combina com a sua forma de conduzir.</p>
+<div class="plans" id="plans"></div></div></section>
+
+<section class="sec grey" id="opinioes"><div class="wrap">
+<h2>Porque as equipas escolhem o CarLogs</h2>
+<p class="sub">Sem livros de papel, sem contas à mão no fim do mês.</p>
+<div class="grid" id="benefits"></div></div></section>
+
+<footer><div class="wrap"><div class="fgrid">
+<div><div class="logo" id="logo2">CarLogs</div><p style="margin-top:12px" id="footText">O registo inteligente de viagens para equipas e frotas.</p></div>
+<div><h4>Navegação</h4><a href="#inicio">Início</a><a href="#como">Como funciona</a><a href="#precos">Preços</a><a href="#opinioes">Opiniões</a></div>
+<div><h4>Contacto</h4><a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp</a><a href="#" data-open="contacto">Falar connosco</a><a href="admin.html">Administração</a></div>
+<div><h4>Subscrever</h4><p style="margin-bottom:14px">Junte-se à nossa lista para ficar a par das novidades e lançamentos.</p>
+<form class="news" id="newsForm"><input type="email" required placeholder="O seu email" id="newsEmail"><button class="btn" type="submit">Subscrever</button></form>
+<div class="msg" id="newsMsg"></div></div>
+</div>
+<div class="legal"><span>© 2026 CarLogs. Todos os direitos reservados</span><a href="#" data-open="privacidade">Política de Privacidade</a><a href="#" data-open="termos">Termos de Serviço</a><a href="#" data-open="cookies">Definições de Cookies</a></div>
+</div></footer>
+
+<button class="btn chatbtn" data-open="chat">Chat</button>
+
+<div class="modal" id="modal"><div class="box"><button class="close" id="closeModal">×</button>
+<h3 id="mTitle"></h3><p id="mText"></p><div id="mBody"></div><div class="msg" id="mMsg"></div></div></div>
+
+<script>
+const DEFAULTS={
+ logo:"CarLogs",whatsapp:"258840000000",
+ heroTitle:"Digitalizado. Automatizado. Revolucionado.",
+ heroText:"Deixámos os livros de registo para trás, e você também pode. O nosso registo inteligente acompanha as suas viagens automaticamente, para se concentrar no que importa.",
+ heroImg:"assets/main-img.avif",
+ howTitle:"Porque estamos quilómetros à frente.",
+ howText:"O nosso contador de quilómetros inteligente regista as suas viagens automaticamente, para se concentrar no que importa — e nunca mais perder um quilómetro dedutível.",
+ footText:"O registo inteligente de viagens para equipas e frotas.",
+ features:[
+  ["Entre e registe, em minutos.","Registe-se e convide os seus motoristas por email. Ficam prontos a usar em minutos."],
+  ["Registo de viagens automático e preciso","Os motoristas só precisam do telemóvel — funciona em segundo plano, a registar cada viagem com precisão."],
+  ["Classificação inteligente de viagens","Classifique automaticamente por horário de trabalho e locais, ou deslize: esquerda para pessoal, direita para trabalho."],
+  ["Deteção instantânea de locais","Seja avisado de imediato quando um novo local é detetado. Marque-o como trabalho ou pessoal com um toque."],
+  ["Relatórios de quilómetros prontos para impostos","Gere relatórios conformes e integre com os salários para reembolsos rápidos."],
+  ["Reembolsos sem esforço.","Defina as taxas de reembolso e automatize os pagamentos, garantindo que os motoristas recebem certo e a tempo."]],
+ plans:[
+  {name:"Grátis",desc:"Funções básicas sem custo",price:0,items:["40 viagens mensais","1 dispositivo","1 utilizador"],dark:false},
+  {name:"Básico",desc:"Funções premium e processamento mais rápido",price:650,items:["Viagens mensais ilimitadas","Até 2 dispositivos","1 utilizador"],dark:true,tag:"Melhor oferta!"},
+  {name:"Plus",desc:"Acesso avançado à API e soluções para empresas.",price:780,items:["Viagens mensais ilimitadas","Até 10 dispositivos","5 utilizadores"],dark:false},
+  {name:"Empresa",desc:"Feito à medida de frotas maiores",price:null,items:["Viagens mensais ilimitadas","Dispositivos ilimitados","Utilizadores ilimitados"],dark:false}],
+ benefits:[
+  ["Viagens registadas sozinhas","O telemóvel do motorista regista cada viagem em segundo plano, sem preencher livros nem folhas."],
+  ["Trabalho ou pessoal, num toque","A classificação automática separa as viagens de trabalho das pessoais e avisa quando surge um local novo."],
+  ["Relatórios e reembolsos prontos","Relatórios de quilómetros conformes e reembolsos automatizados, pagos certo e a tempo."]]
+};
+let C=JSON.parse(localStorage.getItem("carlogs_content")||"null")||structuredClone(DEFAULTS);
+const $=s=>document.querySelector(s);
+function render(){
+ $("#logo").textContent=C.logo;$("#logo2").textContent=C.logo;
+ $("#heroTitle").textContent=C.heroTitle;$("#heroText").textContent=C.heroText;
+ if(C.heroImg)$("#heroImg").src=C.heroImg;
+ $("#howTitle").textContent=C.howTitle;$("#howText").textContent=C.howText;
+ $("#footText").textContent=C.footText;
+ $("#waLink").href="https://wa.me/"+String(C.whatsapp).replace(/\D/g,"");
+ $("#features").innerHTML=C.features.map((f,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join("");
+ $("#plans").innerHTML=C.plans.map((p,i)=>`<div class="plan${p.dark?" dark":""}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<h3>${p.name}</h3><p class="desc">${p.desc}</p>
+  ${p.price===null?`<div class="price">Fale connosco</div>`:`<div class="price">${Number(p.price).toLocaleString("pt-MZ")} MT<small>/mês</small></div>`}
+  <ul>${p.items.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <button class="btn" onclick="choosePlan(${i})">${p.price===null?"Falar connosco":"Começar"}</button></div>`).join("");
+ $("#benefits").innerHTML=C.benefits.map(b=>`<div class="card"><h3>${b[0]}</h3><p>${b[1]}</p></div>`).join("");
+}
+render();
+$("#burger").onclick=()=>$("#menu").classList.toggle("open");
+document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>$("#menu").classList.remove("open"));
+function save(key,item){const a=JSON.parse(localStorage.getItem(key)||"[]");a.push({...item,quando:new Date().toISOString(),estado:"Novo"});localStorage.setItem(key,JSON.stringify(a));}
+const modal=$("#modal");
+function openModal(t,txt,html){$("#mTitle").textContent=t;$("#mText").textContent=txt;$("#mBody").innerHTML=html;$("#mMsg").textContent="";modal.classList.add("open");}
+$("#closeModal").onclick=()=>modal.classList.remove("open");
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+function formHTML(extra=""){return `<label>Nome</label><input id="fNome" required><label>Telefone (WhatsApp)</label><input id="fTel" required placeholder="84 000 0000">${extra}<button class="btn" id="fSend">Enviar</button>`;}
+function bindSend(fn){$("#fSend").onclick=()=>{const n=$("#fNome").value.trim(),t=$("#fTel").value.trim();
+ if(!n||!t){$("#mMsg").textContent="Preencha o nome e o telefone.";return;}fn(n,t);};}
+window.choosePlan=i=>{const p=C.plans[i];
+ if(p.price===null||p.price===0){openModal("Plano "+p.name,p.price===0?"Comece grátis, sem cartão.":"Conte-nos o tamanho da sua frota e respondemos com uma proposta.",formHTML());
+  bindSend((n,t)=>{save("carlogs_pedidos",{tipo:"Plano "+p.name,nome:n,telefone:t});save("carlogs_clientes",{nome:n,telefone:t});$("#mMsg").textContent="Pedido registado. Entraremos em contacto pelo WhatsApp.";});return;}
+ openModal("Plano "+p.name+" — "+Number(p.price).toLocaleString("pt-MZ")+" MT/mês","Pague por M-Pesa e confirme no seu telemóvel.",formHTML(`<label>Número M-Pesa</label><input id="fMpesa" placeholder="84 000 0000">`));
+ bindSend(async(n,t)=>{save("carlogs_pedidos",{tipo:"Plano "+p.name,nome:n,telefone:t});save("carlogs_clientes",{nome:n,telefone:t});
+  const phone=($("#fMpesa").value||t).replace(/\D/g,"");$("#mMsg").textContent="A enviar o pedido de pagamento…";
+  try{const r=await fetch("api/checkout-stk",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,amount:p.price,description:"CarLogs plano "+p.name})});
+   const j=await r.json().catch(()=>({}));$("#mMsg").textContent=j.message||"Pedido registado. Entraremos em contacto.";}
+  catch(e){$("#mMsg").textContent="Pedido registado. O pagamento ainda não está ligado neste servidor; entraremos em contacto.";}});};
+const ACTIONS={
+ comecar:()=>choosePlan(0),
+ login:()=>{openModal("Entrar","Use o email e a senha da sua conta CarLogs.",`<label>Email</label><input id="fEmail" type="email"><label>Senha</label><input id="fPass" type="password"><button class="btn" id="fSend">Entrar</button>`);
+  $("#fSend").onclick=()=>{$("#mMsg").textContent="Conta ainda não ligada ao servidor. Fale connosco pelo WhatsApp ou pelo chat.";};},
+ contacto:()=>{openModal("Falar connosco","Respondemos pelo WhatsApp.",formHTML(`<label>Mensagem</label><textarea id="fMsg" rows="3"></textarea>`));
+  bindSend((n,t)=>{save("carlogs_pedidos",{tipo:"Contacto",nome:n,telefone:t,mensagem:$("#fMsg").value});save("carlogs_clientes",{nome:n,telefone:t});$("#mMsg").textContent="Mensagem registada. Obrigado!";});},
+ chat:()=>{openModal("Chat","Escreva a sua mensagem; a equipa responde aqui e no painel.",`<label>O seu nome</label><input id="fNome"><label>Mensagem</label><textarea id="fMsg" rows="3"></textarea><button class="btn" id="fSend">Enviar mensagem</button><div id="chatLog" style="margin-top:16px;display:grid;gap:8px"></div>`);
+  const log=()=>{const a=JSON.parse(localStorage.getItem("carlogs_chat")||"[]");$("#chatLog").innerHTML=a.slice(-8).map(m=>`<div style="background:${m.de==="loja"?"#f1f5f9":"#0f172a"};color:${m.de==="loja"?"#0f172a":"#fff"};padding:10px 14px;border-radius:14px"><b>${m.nome||(m.de==="loja"?"CarLogs":"Você")}:</b> ${m.texto}</div>`).join("");};
+  log();$("#fSend").onclick=()=>{const tx=$("#fMsg").value.trim();if(!tx)return;save("carlogs_chat",{de:"cliente",nome:$("#fNome").value.trim(),texto:tx});$("#fMsg").value="";log();};},
+ privacidade:()=>openModal("Política de Privacidade","Guardamos apenas os dados que nos envia nos formulários (nome, telefone e mensagens) para responder e prestar o serviço. Não vendemos os seus dados.",""),
+ termos:()=>openModal("Termos de Serviço","Os planos são mensais e podem ser cancelados a qualquer momento. Os preços e funções de cada plano estão descritos nesta página e podem ser atualizados pelo administrador.",""),
+ cookies:()=>openModal("Definições de Cookies","Este site guarda apenas as suas preferências e os dados dos formulários no seu aparelho, até a base de dados ser ligada pelo administrador.","")
+};
+document.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();ACTIONS[el.dataset.open]();}));
+$("#newsForm").onsubmit=e=>{e.preventDefault();save("carlogs_clientes",{nome:"Newsletter",telefone:$("#newsEmail").value});$("#newsMsg").textContent="Subscrição registada. Obrigado!";e.target.reset();};
+</script></body></html>
