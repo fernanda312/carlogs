@@ -1,7 +1,7 @@
 const SB='https://ebinlqzyeisityniwjwd.supabase.co';
 const KEY='sb_publishable_g-R4BDd6LBR1qf9T7-tVEQ_hHpawejQ';
 const SITE='carlogs';
-function headers(){return {'apikey':KEY,'Authorization':'Bearer '+(localStorage.sb_token||KEY),'Content-Type':'application/json','Prefer':'return=representation'};}
+function headers(){return {'apikey':KEY,'Authorization':'Bearer '+(localStorage.sb_token||KEY),'Content-Type':'application/json','Prefer':'return=minimal'};}
 async function api(path,method,body){method=method||'GET';let r=await fetch(SB+path,{method:method,headers:headers(),body:body?JSON.stringify(body):undefined});let t=await r.text();let j=null;try{j=JSON.parse(t);}catch(e){j=t;}if(!r.ok){throw new Error((j&&(j.message||j.msg||j.error_description))||t||r.status);}return j;}
 window.SBAPI=api;
 function orderNumber(){return 'CL-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();}
