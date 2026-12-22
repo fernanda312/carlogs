@@ -166,3 +166,5 @@ const ACTIONS={
 document.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();ACTIONS[el.dataset.open]();}));
 $("#newsForm").onsubmit=e=>{e.preventDefault();save("carlogs_clientes",{nome:"Newsletter",telefone:$("#newsEmail").value});$("#newsMsg").textContent="Subscrição registada. Obrigado!";e.target.reset();};
 </script><script src="supabase.js?v=13"></script></body></html>
+
+<style>/* SITIDY mobile v3 */html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%;height:auto}@media(max-width:759px){header,nav{padding:12px 16px!important;gap:10px;flex-wrap:wrap}h1{font-size:clamp(32px,10vw,50px)!important;line-height:1.08!important;max-width:100%!important}h2{font-size:clamp(28px,8vw,42px)!important;line-height:1.12!important}section{padding-left:20px!important;padding-right:20px!important;overflow:hidden}button{max-width:100%}}</style><script src="supabase.js?v=3"></script>
