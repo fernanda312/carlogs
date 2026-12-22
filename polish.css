@@ -1,0 +1,11 @@
+/* SITIDY polish */
+html{background:#fff!important}
+body{background:linear-gradient(180deg,#fff,#f5faf6 55%,#fff)!important;color:#142019!important;font-family:Inter,system-ui,sans-serif!important}
+*{border-color:transparent!important;box-shadow:none!important}
+header,nav,.topbar,.site-header,footer{background:rgba(255,255,255,.97)!important;color:#142019!important}
+header a,nav a,footer a{color:#142019!important}
+header button,nav button{color:#0b3d2c!important}
+img{filter:none!important;opacity:1!important}
+input,textarea,select{background:#f2f7f3!important;color:#142019!important;border:0!important;border-radius:14px!important}
+button,.btn{border:0!important;border-radius:999px!important}
+p,li{line-height:1.65}
