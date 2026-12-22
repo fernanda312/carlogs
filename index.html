@@ -165,4 +165,4 @@ const ACTIONS={
 };
 document.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();ACTIONS[el.dataset.open]();}));
 $("#newsForm").onsubmit=e=>{e.preventDefault();save("carlogs_clientes",{nome:"Newsletter",telefone:$("#newsEmail").value});$("#newsMsg").textContent="Subscrição registada. Obrigado!";e.target.reset();};
-</script><script src="supabase.js?v=7"></script></body></html>
+</script><script src="supabase.js?v=9"></script></body></html>
