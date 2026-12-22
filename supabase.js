@@ -5,7 +5,7 @@ function headers(){return {'apikey':KEY,'Authorization':'Bearer '+(localStorage.
 async function api(path,method,body){method=method||'GET';let r=await fetch(SB+path,{method:method,headers:headers(),body:body?JSON.stringify(body):undefined});let t=await r.text();let j=null;try{j=JSON.parse(t);}catch(e){j=t;}if(!r.ok){throw new Error((j&&(j.message||j.msg||j.error_description))||t||r.status);}return j;}
 window.SBAPI=api;
 function orderNumber(){return 'CL-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();}
-async function saveCustomer(name,email,phone){try{await api('/rest/v1/rpc/upsert_site_customer','POST',{p_site:SITE,p_name:name||'',p_email:email||'',p_phone:phone||''});}catch(e){}}
+async function saveCustomer(name,email,phone){try{await api('/rest/v1/rpc/upsert_site_customer','POST',{p_site:SITE,p_name:name||'',p_email:email||'',p_phone:phone||'',p_address:''});}catch(e){}}
 async function saveOrder(o){let n=orderNumber();await api('/rest/v1/site_orders','POST',{site:SITE,order_number:n,customer_name:o.name||'',email:o.email||'',phone:o.phone||'',payment_method:'M-Pesa',items:o.items||[],total:o.total||0,status:'pendente',notes:o.notes||''});await saveCustomer(o.name,o.email,o.phone);if(o.total>0){try{await api('/rest/v1/site_payments','POST',{site:SITE,order_number:n,provider:'M-Pesa',phone:o.phone||'',amount:o.total,status:'pendente'});}catch(e){}}return n;}
 (function(){
 let h=new URLSearchParams(location.hash.slice(1));
